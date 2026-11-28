@@ -1,0 +1,150 @@
+/* ==========================================================
+   TOKENS: Kelvaro H1 (concept)
+   Sirf variables. Koi selector styling yahan nahi.
+   ========================================================== */
+
+:root {
+    /* ---------- Surfaces ---------- */
+    --bg: #080D16;
+    /* main background */
+    --bg-2: #0D1625;
+    /* alternate sections */
+    --bg-3: #142238;
+    /* raised areas */
+    --card: #1B293D;
+    /* cards */
+
+    /* ---------- Accents ---------- */
+    --gold: #D6B56D;
+    /* primary: CTA, eyebrows, active */
+    --gold-bright: #F0CC7A;
+    /* hover, highlights */
+    --blue: #789BFF;
+    /* ANC ON, focus ring, links only */
+
+    /* ---------- Text ---------- */
+    --text: #d2d3ca;
+    /* primary */
+    --text-2: #A6B0C0;
+    /* secondary: use inside cards too */
+    --text-3: #727F92;
+    /* muted: ONLY on --bg (fails on --card) */
+    --on-gold: #080D16;
+    /* text on gold buttons */
+
+    /* ---------- Lines ---------- */
+    --border: #26354B;
+    --border-strong: #3A4C68;
+
+    /* ---------- Finish glow (JS sets data-finish on <html>) ---------- */
+    --finish-glow: rgba(111, 207, 151, 0.22);
+    /* default: Forest Graphite */
+
+    /* ---------- Fonts (only loaded weights: Sora 600, Inter 400/500) ---------- */
+    --font-head: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* --font-head: "Manrope", sans-serif; */
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-head: 600;
+
+    /* ---------- Type scale (fluid, mobile-first) ---------- */
+    --fs-hero: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+    --fs-h2: clamp(1.875rem, 1.2rem + 3vw, 3.25rem);
+    --fs-h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    --fs-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    --fs-body: 1rem;
+    --fs-sm: 0.875rem;
+    --fs-xs: 0.75rem;
+
+    --lh-tight: 1.1;
+    --lh-head: 1.2;
+    --lh-body: 1.6;
+
+    --track-head: -0.02em;
+    /* headings */
+    --track-eyebrow: 0.16em;
+    /* uppercase labels */
+
+    /* ---------- Spacing ---------- */
+    --space-1: 0.25rem;
+    /*  4 */
+    --space-2: 0.5rem;
+    /*  8 */
+    --space-3: 1rem;
+    /* 16 */
+    --space-4: 1.5rem;
+    /* 24 */
+    --space-5: 2.5rem;
+    /* 40 */
+    --space-6: 4rem;
+    /* 64 */
+    --space-7: 6rem;
+    /* 96 */
+
+    --section-y: clamp(4rem, 3rem + 6vw, 7.5rem);
+    /* section top/bottom */
+    --gutter: 1rem;
+    /* 16px mobile side padding */
+    --container: 72rem;
+    /* 1152px max width */
+    --container-narrow: 46rem;
+    /* FAQ, text blocks */
+
+    /* ---------- Shape ---------- */
+    --radius-s: 8px;
+    --radius-m: 16px;
+    --radius-l: 28px;
+    --radius-pill: 999px;
+
+    /* ---------- Shadows & gradients ---------- */
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-gold: 0 8px 28px rgba(214, 181, 109, 0.22);
+    --shadow-product: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+
+    --grad-hero: radial-gradient(60% 60% at 70% 45%,
+            var(--finish-glow) 0%,
+            rgba(20, 34, 56, 0.55) 45%,
+            transparent 75%);
+    --grad-section: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+
+    /* ---------- Layers ---------- */
+    --z-header: 50;
+    --z-dialog: 100;
+
+    /* ---------- Motion ---------- */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur-base: 300ms;
+    --dur-slow: 700ms;
+}
+
+/* Tablet and up */
+@media (min-width: 48em) {
+    :root {
+        --gutter: 2rem;
+    }
+}
+
+/* Finish glow: JS later sets document.documentElement.dataset.finish */
+:root[data-finish="black"] {
+    --finish-glow: rgba(245, 247, 252, 0.10);
+}
+
+:root[data-finish="silver"] {
+    --finish-glow: rgba(120, 155, 255, 0.18);
+}
+
+:root[data-finish="forest"] {
+    --finish-glow: rgba(111, 207, 151, 0.22);
+}
+
+/* Reduced motion: animations effectively off */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --dur-fast: 0.01ms;
+        --dur-base: 0.01ms;
+        --dur-slow: 0.01ms;
+    }
+}
